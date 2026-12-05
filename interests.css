@@ -1,0 +1,211 @@
+/* All page-specific treatments are scoped; the academic homepage retains styles.css. */
+.interests-page {
+  background: var(--bg);
+}
+
+.interests-page .site-nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.4em;
+  text-decoration-thickness: 1px;
+}
+
+.interests-artwork {
+  width: 100%;
+  min-height: 280px;
+  aspect-ratio: 1120 / 710;
+}
+
+.interests-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.temporal-shadow {
+  fill: var(--interest-shadow);
+  opacity: 0.035;
+}
+
+.theme-dark .temporal-shadow { opacity: 0.11; }
+
+.temporal-earlier {
+  fill: var(--muted);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 600;
+  transition: opacity 280ms ease;
+}
+
+.is-music-reading .temporal-earlier { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .temporal-earlier { transition: none; } }
+
+.temporal-ribbon {
+  opacity: 0.22;
+}
+
+.temporal-line { stroke-width: 1.15px; }
+.interest-sage { color: var(--interest-sage); }
+.interest-clay, .language-wen { color: var(--interest-clay); }
+.interest-blue, .language-enye { color: var(--interest-blue); }
+.icon-gold { color: var(--interest-gold, var(--interest-path)); }
+.interests-page { --interest-gold: var(--interest-path); }
+
+.form-shadow {
+  fill: var(--interest-shadow);
+  opacity: 0.065;
+}
+
+.anchor-thread {
+  stroke: var(--interest-path);
+  stroke-width: 0.8px;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.path-anchor {
+  fill: var(--interest-path);
+  opacity: 0.85;
+}
+
+.interest-hit-area { fill: transparent; pointer-events: none; }
+
+@media (max-width: 640px) {
+  .interests-artwork { aspect-ratio: 400 / 1100; }
+  .interests-section { padding-bottom: 32px; }
+}
+
+/* Phase 2A overlays occupy no layout space; all interests share one particle engine. */
+.interests-artwork { position: relative; }
+.interest-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.interest-activation {
+  position: absolute; z-index: 4; display: block; padding: 0; margin: 0;
+  border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.interest-activation:focus-visible { outline: 1px dashed var(--reveal-color); outline-offset: 5px; }
+.interest-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.interest-reveal { position: absolute; z-index: 5; text-align: center; font-family: var(--font-display); }
+.interest-reveal[hidden] { display: none; }
+.interest-reveal h3 { margin: 0; font: 400 36px/1.15 var(--font-display); color: var(--reveal-color); opacity: 0; }
+.interest-reveal blockquote { margin: 11px 0 8px; color: var(--interest-quotation); font: italic 18px/1.45 var(--font-display); opacity: 0; transition: opacity 380ms ease; }
+.interest-reveal a { display: inline-block; color: var(--interest-attribution); font: 14px/1.5 var(--font-display); text-decoration: none; opacity: 0; transition: opacity 420ms ease 60ms; }
+.interest-reveal a:hover, .interest-reveal a:focus-visible { text-decoration: underline; }
+@media (max-width: 640px) {
+  .interest-reveal h3 { font-size: 30px; }
+  .interest-reveal blockquote { margin-top: 9px; font-size: 16px; line-height: 1.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .morph-source, .interest-reveal h3, .interest-reveal blockquote, .interest-reveal a { transition: opacity 120ms ease !important; }
+}
+@media (max-width: 360px) {
+  .interest-reveal h3 { font-size: 28px; }
+  .interest-reveal blockquote { margin-top: 7px; margin-bottom: 6px; }
+}
+
+.interest-particles, .interest-activation, .interest-reveal { overflow-anchor: none; }
+.interest-reveal { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Keep geometry measurements immediate even under the site's global reduced-motion rule. */
+.interest-particles, .interest-activation, .interest-reveal { transition-property: none; }
+
+.quotation-original { margin: 8px 0 10px; font: 20px/1.5 "Kaiti SC", "STKaiti", "KaiTi", serif; letter-spacing: .15em; color: var(--interest-quotation); opacity: 0; transition: opacity 380ms ease; }
+@media (prefers-reduced-motion: reduce) { .quotation-original { transition: opacity 120ms ease !important; } }
+
+.quotation-original svg { display: block; width: 108px; height: 27px; margin: 0 auto; }
+
+/* A reveal is one transparent unit. Width/alignment adapt without moving lines. */
+.interest-reveal h3 { display: table; width: max-content; max-width: 100%; margin-inline: auto; }
+.interest-reveal[data-align="left"] { text-align: left; }
+.interest-reveal[data-align="right"] { text-align: right; }
+.interest-reveal[data-align="left"] h3 { margin-left: 0; margin-right: auto; }
+.interest-reveal[data-align="right"] h3 { margin-left: auto; margin-right: 0; }
+.interest-reveal[data-align="left"] .quotation-original svg { margin-left: 0; }
+.interest-reveal[data-align="right"] .quotation-original svg { margin-right: 0; }
+.interest-name { position: relative; display: block; border: 0; padding: 0; margin: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.interest-name::after { content: ""; position: absolute; inset: -6px -10px; }
+.interest-name:hover { opacity: .8; }
+.interest-name:focus-visible { outline: 1px dashed currentColor; outline-offset: 5px; border-radius: 2px; }
+.interest-activation:disabled { pointer-events: none; }
+/* Reading mode changes emphasis only. Initial artwork geometry and paint stay intact. */
+.is-reading .temporal-line { opacity: .25; }
+.is-reading .temporal-ribbon { opacity: .07; }
+.is-reading .anchor-thread, .is-reading .path-anchor { opacity: .2; }
+.interest-form.is-near-reveal > svg { opacity: .14; }
+
+/* Phase 3: delicate creative relationships, separate from the chronological road. */
+.affinity-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; pointer-events: none; }
+.affinity-line { fill: none; stroke: var(--interest-inactiveThread); stroke-width: .65px; opacity: .25; vector-effect: non-scaling-stroke; pointer-events: none; }
+.affinity-thread.is-related .affinity-line { opacity: .43; }
+.affinity-thread.is-active .affinity-line { stroke: var(--interest-activeThread); opacity: .78; stroke-width: .75px; }
+.affinity-hit { fill: none; stroke: transparent; stroke-width: 14px; vector-effect: non-scaling-stroke; pointer-events: stroke; cursor: pointer; outline: none; }
+.affinity-light { fill: var(--interest-particles); pointer-events: none; }
+.is-reading-affinity .affinity-thread:not(.is-active) .affinity-line { opacity: .12; }
+.interest-form.is-affinity-emphasis > svg { filter: brightness(.9); }
+.theme-dark .interest-form.is-affinity-emphasis > svg { filter: brightness(1.13); }
+@media (max-width: 640px), (pointer: coarse) { .affinity-hit { stroke-width: 22px; } }
+
+/* Phase 4A uses flowing source strokes; the approved particle Canvas is untouched. */
+.hybrid-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 3; }
+.hybrid-line { fill: none; stroke-width: 1.25px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.hybrid-shadow { fill: var(--interest-shadow); pointer-events: none; filter: blur(1.4px); }
+.hybrid-art { outline: none; }
+.hybrid-hit { fill: none; stroke: transparent; stroke-width: 18px; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; vector-effect: non-scaling-stroke; }
+.hybrid-layer[data-state="suspended"] .hybrid-hit { pointer-events: stroke; cursor: pointer; }
+.hybrid-art:hover .hybrid-line { stroke-opacity: .82; }
+.hybrid-art:focus-visible { outline: 1px dashed var(--interest-clay); outline-offset: 7px; }
+.is-hybrid-active .interest-form.is-hybrid-unrelated > svg { opacity: calc(1 - .33 * var(--hybrid-weight, 1)); }
+.is-hybrid-active .interest-form.is-hybrid-near > svg { opacity: calc(1 - .68 * var(--hybrid-weight, 1)); }
+.is-hybrid-active .temporal-line { opacity: calc(1 - .5 * var(--hybrid-weight, 1)); }
+.is-hybrid-active .temporal-ribbon { opacity: calc(.22 - .09 * var(--hybrid-weight, 1)); }
+.is-hybrid-active .affinity-thread:not(.is-active) .affinity-line { opacity: calc(.25 - .15 * var(--hybrid-weight, 1)); }
+@media (max-width: 640px), (pointer: coarse) { .hybrid-hit { stroke-width: 24px; } }
+.hybrid-layer, .hybrid-art, .hybrid-line, .hybrid-hit { transition-property: none; }
+.is-hybrid-active .affinity-thread.is-active .affinity-line { opacity: .65; }
+.interests-artwork[data-interaction="hybrid-suspended"] .affinity-thread.is-active .affinity-line { opacity: .35; }
+
+/* Phase 4B: the source SVG remains transparent and independently clickable. */
+.hybrid-layer[data-hybrid="calligraphy-to-languages"] { z-index: 4; }
+.bridge-artwork, .bridge-artwork path, .bridge-extract { pointer-events: none; transition: none; }
+.hybrid-layer[data-state="suspended"] .bridge-artwork path { pointer-events: visiblePainted; cursor: pointer; }
+
+/* Phase 4C: route, map and photographic content stay in one transparent region. */
+.hybrid-layer[data-hybrid^="travel-to-"] { z-index: 4; }
+.travel-scene, .travel-scene *, .travel-source { pointer-events: none; transition: none; }
+.hybrid-layer[data-state="suspended"] .travel-scene [data-travel-hit],
+.hybrid-layer[data-state="suspended"] .travel-scene image { pointer-events: visiblePainted; cursor: pointer; }
+
+/* Phase 4D: face-local ink and paper move together in the supplied folded wing. */
+.hybrid-layer[data-hybrid="calligraphy-to-crafting"] { z-index: 4; }
+.folded-wing, .folded-wing *, .folded-wing-source { pointer-events: none; transition: none; }
+.hybrid-layer[data-state="suspended"] .folded-wing use { pointer-events: visiblePainted; cursor: pointer; }
+
+/* Photo clicks are nested previews; only the route restores this hybrid. */
+.hybrid-layer[data-hybrid="travel-to-photography"][data-state="suspended"] .hybrid-hit { stroke-width: 18px; }
+.hybrid-layer[data-state="suspended"] .travel-photo-hit { pointer-events: all; }
+.travel-memory[data-photo-ready="true"] .travel-photo-hit { cursor: zoom-in; }
+.travel-memory { outline: none; }
+.travel-memory:focus-visible { outline: 1px dashed var(--interest-particles); outline-offset: 4px; }
+.travel-photo-preview {
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden;
+  color: inherit; overscroll-behavior: contain; touch-action: none;
+}
+.travel-photo-preview::backdrop { background: transparent; }
+.travel-photo-preview-wash { position: absolute; inset: 0; background: rgba(248, 244, 237, .87); }
+.theme-dark .travel-photo-preview-wash { background: rgba(25, 41, 58, .87); }
+.travel-photo-preview-surface {
+  position: absolute; left: 0; top: 0; transform-origin: center; overflow: hidden;
+  cursor: zoom-out; line-height: 0; outline: none;
+}
+.travel-photo-preview-surface:focus-visible { outline: 1px solid var(--interest-particles); outline-offset: 5px; }
+.travel-photo-preview-surface img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; user-select: none; }
+.travel-photo-preview, .travel-photo-preview * { transition: none; }
+
+/* Keep the photographic restore target invisible; indicate focus on its gold route. */
+.hybrid-layer[data-hybrid="travel-to-photography"] .hybrid-hit { outline: none; }
+.hybrid-layer[data-hybrid="travel-to-photography"][data-state="suspended"] .hybrid-hit:hover ~ .travel-scene .travel-journey-route { filter: brightness(1.12); }
+.hybrid-layer[data-hybrid="travel-to-photography"][data-state="suspended"] .hybrid-hit:focus-visible ~ .travel-scene .travel-journey-route { filter: brightness(1.22); }

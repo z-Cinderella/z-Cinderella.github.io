@@ -1,0 +1,39 @@
+{
+  "implementation": "SVG paths only; no installed, embedded or externally loaded font files",
+  "sources": [
+    {
+      "family": "cwTeX Q KaiZH Medium",
+      "characters": "楷文",
+      "style": "Kai brush script",
+      "source_url": "https://github.com/l10n-tw/cwtex-q-fonts-TTFs/blob/master/ttf/cwTeXQKaiZH-Medium.ttf",
+      "source_font_git_blob_sha": "56bd32a1b59398c5604010c5794564a54a731fcb",
+      "glyph_ids": {
+        "楷": 4576,
+        "文": 3890
+      },
+      "license": "cwTeX-OFL.txt",
+      "license_git_blob_sha": "4a8be8fe47f48408ad1e224f49a03938c405c9fb",
+      "selection": "Actual outlines visually compared against the supplied reference, Ma Shan Zheng and LXGW WenKai TC. Closest of these candidates; the original screenshot font cannot be conclusively identified."
+    },
+    {
+      "family": "Libre Baskerville",
+      "version": "2.005",
+      "style": "Italic",
+      "characters": "ñ",
+      "source_url": "https://fonts.gstatic.com/l/font?kit=kmKWZrc3Hgbbcjq75U4uslyuy4kn0qNccR04_RUJeby2OU36SgNKhOqbEmOcezcHzA&skey=44cd15477bf5bb2d&v=v24",
+      "temporary_subset_sha256": "2163d00e2125e286cd5c6f32a0b323a0cdaaf3bac2efcdafd7f1471ff92f942d",
+      "license": "LibreBaskerville-OFL.txt",
+      "license_git_blob_sha": "92b1e6ca1cfa6f9dfe4ec67468596606fc334c4f"
+    },
+    {
+      "family": "Libre Baskerville",
+      "version": "2.005",
+      "style": "Regular",
+      "characters": "A",
+      "source_url": "https://fonts.gstatic.com/l/font?kit=kmKUZrc3Hgbbcjq75U4uslyuy4kn0olVQ-LglH6T17uj8Q4SCRFC94wZ_2OudAU&skey=1ccff9706b4dcbb3&v=v24",
+      "temporary_subset_sha256": "e943c54b7db792cfb21bc366e380e20bc48b66228f7ba9942768f868bab9eaf3",
+      "license": "LibreBaskerville-OFL.txt",
+      "license_git_blob_sha": "92b1e6ca1cfa6f9dfe4ec67468596606fc334c4f"
+    }
+  ]
+}

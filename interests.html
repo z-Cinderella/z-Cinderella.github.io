@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Seven interests, a winding path: music, dance, crafting, calligraphy, travel, languages, and photography. Chenyu Zhao outside of research." />
+    <title>In My Free Time | Chenyu Zhao</title>
+    <link rel="icon" type="image/png" href="assets/apple-mark.png?v=2" />
+    <link rel="apple-touch-icon" href="assets/apple-mark.png?v=2" />
+    <link rel="stylesheet" href="styles.css?v=20261027" />
+    <link rel="stylesheet" href="interests.css" />
+  </head>
+  <body class="theme-light interests-page">
+    <header class="site-header">
+      <a class="brand" href="index.html#about" aria-label="Chenyu Zhao home">
+        <img src="assets/apple-mark.png?v=2" alt="" />
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html#about">About</a>
+        <a href="index.html#publications">Publications</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="interests.html" aria-current="page">Outside of research</a>
+      </nav>
+      <div class="theme-switcher" aria-label="Theme selector">
+        <button class="theme-button is-active" type="button" data-theme="theme-light">Light</button>
+        <button class="theme-button" type="button" data-theme="theme-dark">Dark</button>
+      </div>
+    </header>
+    <script src="theme.js"></script>
+    <main>
+      <section class="section interests-section" aria-labelledby="interests-title">
+        <div class="section-heading">
+          <p class="section-kicker" id="interests-title" role="heading" aria-level="1">IN MY FREE TIME</p>
+        </div>
+        <div class="interests-artwork" id="interests-artwork"></div>
+        <noscript><p>My interests, from earliest to most recent: Music, Dance, Crafting, Calligraphy, Travel, Languages, and Photography. Enable JavaScript to see their illustrated path.</p></noscript>
+      </section>
+    </main>
+    <script type="module" src="interests.js"></script>
+  </body>
+</html>

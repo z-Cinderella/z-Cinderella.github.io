@@ -1,34 +1,12 @@
-const buttons = document.querySelectorAll(".theme-button");
-const heroArt = document.querySelector(".hero-art");
-const themeKeys = ["theme-light", "theme-dark"];
-const themeImages = {
-  "theme-light": "assets/hero-earth-light.png",
-  "theme-dark": "assets/hero-earth-dark.png",
-};
-
 if (!sessionStorage.getItem("portfolio-about-seen")) {
   sessionStorage.setItem("portfolio-about-seen", "true");
-  history.replaceState(null, "", "#about");
+  if (!window.location.hash) history.replaceState(null, "", "#about");
   window.requestAnimationFrame(() => {
-    document.getElementById("about").scrollIntoView({ behavior: "auto", block: "start" });
+    if (window.location.hash === "#about") {
+      document.getElementById("about").scrollIntoView({ behavior: "auto", block: "start" });
+    }
   });
 }
-
-function setTheme(nextTheme) {
-  document.body.classList.remove(...themeKeys);
-  document.body.classList.add(nextTheme);
-  heroArt.src = themeImages[nextTheme];
-  buttons.forEach((button) => {
-    const isActive = button.dataset.theme === nextTheme;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
-  localStorage.setItem("portfolio-theme", nextTheme);
-}
-
-buttons.forEach((button) => {
-  button.addEventListener("click", () => setTheme(button.dataset.theme));
-});
 
 const profilePanel = document.querySelector(".profile-panel");
 const profileToggle = document.querySelector(".profile-toggle");
@@ -72,13 +50,6 @@ document.querySelectorAll(".detail-toggle").forEach((toggle) => {
     panel.hidden = !willExpand;
   });
 });
-
-const savedTheme = localStorage.getItem("portfolio-theme");
-if (themeKeys.includes(savedTheme)) {
-  setTheme(savedTheme);
-} else {
-  setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "theme-dark" : "theme-light");
-}
 
 const typedName = document.querySelector(".typed-name");
 const fullName = "Chenyu Zhao";

@@ -1,0 +1,12 @@
+output/
+tmp/
+.DS_Store
+
+# Local review notes and raster design references; runtime SVGs stay included.
+/INTERESTS.md
+/PHASE*.md
+/PHOTO-PREVIEW.md
+/QUOTATION-LINKS.md
+/assets/bridge_of_understanding_preview.png
+/assets/folded_wing_concept.png
+/assets/folded_wing_storyboard.png

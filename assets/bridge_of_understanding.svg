@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-label="Bridge of Understanding, a calligraphic arch with hills, water and one leaf">
+  <defs>
+    <linearGradient id="warm" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#A65F52" stop-opacity=".14"/><stop offset=".35" stop-color="#C17C61" stop-opacity=".78"/><stop offset=".7" stop-color="#A65F52" stop-opacity=".93"/><stop offset="1" stop-color="#B29565" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="meeting" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A65F52" stop-opacity=".82"/><stop offset=".35" stop-color="#B29565" stop-opacity=".9"/><stop offset=".62" stop-color="#73816F" stop-opacity=".94"/><stop offset="1" stop-color="#617D89" stop-opacity=".88"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#A65F52" stop-opacity=".22"/><stop offset=".38" stop-color="#A65F52"/><stop offset=".76" stop-color="#73816F"/><stop offset="1" stop-color="#617D89" stop-opacity=".24"/></linearGradient>
+    <linearGradient id="hillWarm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B29565" stop-opacity=".24"/><stop offset="1" stop-color="#B29565" stop-opacity="0"/></linearGradient>
+    <linearGradient id="hillCool" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#73816F" stop-opacity=".24"/><stop offset="1" stop-color="#73816F" stop-opacity="0"/></linearGradient>
+    <linearGradient id="reflectionWarm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#A65F52" stop-opacity=".22"/><stop offset="1" stop-color="#A65F52" stop-opacity="0"/></linearGradient>
+    <linearGradient id="reflectionCool" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#73816F" stop-opacity=".25"/><stop offset="1" stop-color="#73816F" stop-opacity="0"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#B29565" stop-opacity=".06"/><stop offset=".36" stop-color="#A65F52" stop-opacity=".68"/><stop offset=".8" stop-color="#617D89" stop-opacity=".75"/><stop offset="1" stop-color="#617D89" stop-opacity=".06"/></linearGradient>
+  </defs>
+  <!-- Deliberately transparent background; the surrounding page supplies the paper colour. -->
+  <g id="distant-hills" stroke-linecap="round">
+    <path d="M34 234 C77 231 102 190 137 194 C163 197 181 216 224 230 C247 236 260 237 278 240 L34 240 Z" fill="url(#hillWarm)"/>
+    <path d="M34 234 C77 231 102 190 137 194 C163 197 181 216 224 230" fill="none" stroke="#B29565" stroke-width=".75" opacity=".32"/>
+    <path d="M276 239 C320 234 355 223 386 202 C410 187 427 181 447 187 C485 195 507 223 558 234 C581 238 610 240 631 240 L276 240 Z" fill="url(#hillCool)"/>
+    <path d="M276 239 C320 234 355 223 386 202 C410 187 427 181 447 187 C485 195 507 223 558 234" fill="none" stroke="#73816F" stroke-width=".7" opacity=".38"/>
+  </g>
+  <!-- A single airy brush flourish, ending in one leaf. -->
+  <g id="afterstroke" fill="none" stroke-linecap="round">
+    <path d="M85 171 C78 126 111 88 155 69 C216 43 260 83 314 70 C358 59 393 21 444 28 C486 34 510 59 540 66 C575 74 604 58 625 40" stroke="url(#edge)" stroke-width="1.05" opacity=".52"/>
+    <path d="M603 53 C610 39 622 32 638 31 C631 46 616 54 603 53 Z" fill="#B29565" fill-opacity=".22" stroke="#B29565" stroke-width=".75"/>
+    <path d="M603 53 Q620 41 634 34" stroke="#73816F" stroke-width=".55" opacity=".6"/>
+  </g>
+  <!-- Bridge: two asymmetric pressure-sensitive brush silhouettes, not uniform strokes. -->
+  <g id="bridge" stroke-linecap="round" stroke-linejoin="round">
+    <path id="upper-ribbon" d="M22 242 C101 236 173 144 266 112 C345 84 432 92 504 125 C432 96 347 92 271 125 C187 163 108 235 22 242 Z" fill="url(#warm)"/>
+    <path d="M22 242 C101 236 173 144 266 112 C345 84 432 92 504 125" fill="none" stroke="#A65F52" stroke-width=".9" opacity=".72"/>
+    <path id="shared-ribbon" d="M122 240 C202 170 246 119 336 116 C440 110 535 158 609 210 C642 231 669 241 698 242 C660 241 633 237 602 219 C531 177 440 124 338 128 C250 132 205 176 122 240 Z" fill="url(#meeting)"/>
+    <path d="M122 240 C202 170 246 119 336 116 C440 110 535 158 609 210 C642 231 669 241 698 242" fill="none" stroke="url(#edge)" stroke-width="1" opacity=".9"/>
+    <path id="inner-arch" d="M176 240 C223 181 268 135 338 128 C423 119 491 170 546 240 L535 240 C490 178 426 131 338 132 C269 138 231 187 189 240 Z" fill="url(#meeting)" opacity=".65"/>
+    <path d="M176 240 C223 181 268 135 338 128 C423 119 491 170 546 240" fill="none" stroke="url(#edge)" stroke-width=".85" opacity=".77"/>
+    <path d="M73 239 C145 221 194 173 242 147" fill="none" stroke="#B29565" stroke-width=".8" opacity=".45"/>
+  </g>
+  <!-- Waterline and short reflections of the two arch feet. -->
+  <g id="water" fill="none" stroke-linecap="round">
+    <path d="M21 240 C160 242 238 239 356 240 S574 239 693 241" stroke="url(#water)" stroke-width=".8" opacity=".66"/>
+    <path d="M176 243 L189 243 Q207 270 227 284 Q195 270 176 243 Z" fill="url(#reflectionWarm)"/>
+    <path d="M535 243 L546 243 Q526 272 501 284 Q525 263 535 243 Z" fill="url(#reflectionCool)"/>
+    <path d="M145 250 Q174 249 199 251 M520 250 Q551 248 580 250" stroke="#B29565" stroke-width=".65" opacity=".32"/>
+    <path d="M322 248 C400 249 473 259 449 269 C420 284 291 271 270 290 C255 305 339 315 412 319" stroke="url(#water)" stroke-width="1.05" opacity=".78"/>
+    <path d="M347 251 C409 254 453 261 429 269 C394 280 305 277 285 290 C274 299 306 305 344 309" stroke="url(#water)" stroke-width=".7" opacity=".48"/>
+    <path d="M88 257 Q115 255 138 257 M565 258 Q590 256 612 258" stroke="#617D89" stroke-width=".6" opacity=".22"/>
+  </g>
+</svg>

@@ -1627,7 +1627,7 @@ h2 {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 8mm;
   }
 
   body,
@@ -1644,6 +1644,8 @@ h2 {
     --accent-3: #9daeb6;
     --shadow: none;
     background: var(--bg) !important;
+    font-size: 10pt;
+    line-height: 1.45;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -1655,13 +1657,11 @@ h2 {
     transition: none !important;
   }
 
-  .site-header {
-    position: static;
-  }
-
+  .site-header,
   .theme-switcher,
   .profile-toggle,
-  .gallery-control {
+  .gallery-control,
+  .detail-toggle {
     display: none !important;
   }
 
@@ -1670,17 +1670,213 @@ h2 {
   }
 
   .hero {
-    min-height: 0;
+    min-height: calc(297mm - 16mm);
+    grid-template-columns: minmax(0, 1fr) 190px;
+    align-items: center;
+    gap: 18px;
+    padding: 12mm 10mm;
+    break-after: page;
+  }
+
+  .hero-copy {
+    max-width: none;
+  }
+
+  h1 {
+    margin-bottom: 12px;
+    font-size: 2.8rem;
+  }
+
+  .hello-line {
+    font-size: 0.46em;
+  }
+
+  .hero-subtitle {
+    max-width: none;
+    margin-bottom: 0;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .focus-area {
+    margin-top: 16px;
+  }
+
+  .focus-title {
+    margin-bottom: 6px;
+    font-size: 7.5pt;
+  }
+
+  .focus-tags {
+    max-width: none;
+    gap: 5px;
+  }
+
+  .focus-tag {
+    min-height: 29px;
+    padding: 4px 6px;
+    font-size: 7pt;
+  }
+
+  .profile-panel {
+    max-width: none;
+    gap: 10px;
+    align-self: center;
+    padding: 10px;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+  }
+
+  .profile-contact .panel-label {
+    margin-bottom: 4px;
+    font-size: 7pt;
+  }
+
+  .contact-icon-links {
+    gap: 5px;
+  }
+
+  .contact-icon-links a {
+    gap: 3px;
+    font-size: 6.5pt;
+  }
+
+  .contact-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .section {
+    width: 100%;
+    padding: 10mm 5mm;
+  }
+
+  .section-heading {
+    margin-bottom: 14px;
+    break-after: avoid;
+  }
+
+  .section-kicker,
+  .meta {
+    font-size: 7pt;
+  }
+
+  h2 {
+    font-size: 2.35rem;
+  }
+
+  .publication-card h3,
+  .project-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.28rem;
+  }
+
+  .publication-card p,
+  .project-card p {
+    font-size: 9pt;
+    line-height: 1.42;
+  }
+
+  .publication-card {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .publication-mark {
+    height: 190px;
+  }
+
+  #publications {
+    min-height: calc(297mm - 16mm);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    break-after: page;
+  }
+
+  .detail-panel[hidden] {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .projects-section {
+    padding-top: 8mm;
+  }
+
+  .project-tree {
+    gap: 8mm;
+  }
+
+  .project-tree::before,
+  .timeline-node {
+    display: none;
+  }
+
+  .project-card {
+    grid-template-columns: 215px minmax(0, 1fr);
+    gap: 16px;
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  .project-gallery {
+    height: 168px;
+  }
+
+  .project-card:nth-child(4) {
+    break-before: page;
+  }
+
+  .detail-actions {
+    margin-top: 10px;
+  }
+
+  .detail-list {
+    gap: 4px;
+    padding-left: 1rem;
+    font-size: 8pt;
+    line-height: 1.35;
+  }
+
+  .feature-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .feature-details section {
+    padding-left: 8px;
+  }
+
+  .feature-details h4 {
+    margin-bottom: 4px;
+    font-size: 8.5pt;
+  }
+
+  .feature-details p {
+    font-size: 7.2pt;
+    line-height: 1.32;
+  }
+
+  .detail-actions > a,
+  .project-card > a {
+    font-size: 8pt;
   }
 
   .publication-card,
   .project-card,
-  .profile-panel {
+  .profile-panel,
+  .section-heading,
+  .site-footer {
     break-inside: avoid;
     box-shadow: none;
   }
 
-  .project-tree::before {
-    bottom: 0;
+  .site-footer {
+    position: fixed;
+    right: 0;
+    bottom: 1mm;
+    left: 0;
+    padding: 0;
+    font-size: 7pt;
   }
 }

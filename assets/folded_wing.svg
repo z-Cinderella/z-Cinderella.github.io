@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 246" width="460" height="246" role="img" aria-labelledby="title desc">
+<title id="title">Folded Wing — From Brushwork to Form</title>
+<desc id="desc">An asymmetric folded paper sculpture with sage fold edges, translucent ivory faces, and terracotta brushwork following the paper faces. Static projected geometry reference, not a physical folding mesh.</desc>
+<defs>
+ <linearGradient id="paper-front" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fffaf0"/><stop offset=".55" stop-color="#f8f1e5"/><stop offset="1" stop-color="#e6dac4"/></linearGradient>
+ <linearGradient id="paper-back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5eddb"/><stop offset="1" stop-color="#a3aa91"/></linearGradient>
+ <linearGradient id="paper-fold" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#efe4ce"/><stop offset="1" stop-color="#b7b69b"/></linearGradient>
+ <linearGradient id="ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#a65f52" stop-opacity=".92"/><stop offset=".47" stop-color="#bc806b" stop-opacity=".78"/><stop offset="1" stop-color="#a65f52" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="trace" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b29565" stop-opacity="0"/><stop offset=".4" stop-color="#b29565" stop-opacity=".65"/><stop offset="1" stop-color="#a65f52" stop-opacity=".8"/></linearGradient>
+ <radialGradient id="shadow"><stop stop-color="#806b50" stop-opacity=".16"/><stop offset="1" stop-color="#806b50" stop-opacity="0"/></radialGradient>
+ <clipPath id="clip-left"><path d="M108 69 L200 120 L158 211 Z"/></clipPath>
+ <clipPath id="clip-wing"><path d="M158 211 L217 81 L268 34 Q284 27 306 27 L426 21 L285 154 L219 163 Z"/></clipPath>
+ <clipPath id="clip-lower"><path d="M158 211 L219 163 L285 154 L216 190 Z"/></clipPath>
+</defs>
+<!-- The face IDs define the visible final projection only. Use a shared paper coordinate system for the moving ink during folding. -->
+<g id="suspension-shadow"><ellipse cx="235" cy="221" rx="125" ry="10" fill="url(#shadow)"/></g>
+<g id="paper-sculpture" stroke-linejoin="round" stroke-linecap="round">
+ <g id="rear-wing"><path d="M35 58 L184 135 L158 211 L120 158 Z" fill="url(#paper-back)" stroke="#73816f" stroke-width="1.65"/><path d="M35 58 L120 158 L111 105 Z" fill="#f1e5cd" fill-opacity=".55"/><path d="M120 158 L153 151 L158 211 Z" fill="url(#paper-fold)" stroke="#73816f" stroke-width=".85" opacity=".85"/><path d="M35 58 L120 158" fill="none" stroke="#73816f" stroke-width=".8" opacity=".52"/></g>
+ <g id="left-wing"><path d="M108 69 L200 120 L158 211 Z" fill="url(#paper-front)" stroke="#73816f" stroke-width="1.65"/>
+  <g id="left-ink" clip-path="url(#clip-left)"><path d="M103 66 C127 77 147 96 160 104 Q173 114 191 124 L186 139 C162 130 151 116 140 105 Q119 80 103 66 Z" fill="url(#ink)"/><path d="M118 82 C140 93 144 110 168 120" fill="none" stroke="#a65f52" stroke-width=".65" opacity=".55"/><path d="M130 107 Q153 132 177 141" fill="none" stroke="#b29565" stroke-width=".85" opacity=".45"/></g>
+  <path d="M108 69 L158 211" stroke="#73816f" stroke-width=".9" opacity=".48" fill="none"/>
+ </g>
+ <g id="main-wing"><path d="M158 211 L217 81 L268 34 Q284 27 306 27 L426 21 L285 154 L219 163 Z" fill="url(#paper-front)" stroke="#73816f" stroke-width="1.65"/>
+  <path d="M158 211 L268 34 L217 81 Z" fill="#b29565" fill-opacity=".1"/><path d="M158 211 L268 34" fill="none" stroke="#b29565" stroke-width="1" opacity=".52"/>
+  <g id="main-ink" clip-path="url(#clip-wing)">
+   <path d="M169 195 C184 155 208 131 244 110 C273 93 298 88 308 72 C317 58 304 60 306 51 C326 33 370 26 426 21 C398 31 376 39 350 44 C329 49 332 53 327 62 C318 79 283 97 252 116 C215 136 193 163 169 195 Z" fill="url(#ink)"/>
+   <path d="M216 129 C219 103 244 85 280 70 C260 85 244 96 237 113 Q230 132 216 129 Z" fill="#bd8068" fill-opacity=".56"/>
+   <path d="M217 127 Q246 99 280 86 T328 63" fill="none" stroke="#fff5e4" stroke-width="1.1" opacity=".48"/>
+   <path d="M349 43 Q384 28 413 25 M354 48 Q376 42 395 40 M179 176 Q195 145 210 136" fill="none" stroke="#a65f52" stroke-width=".65" opacity=".62"/>
+   <path d="M202 174 Q231 145 260 147 Q252 153 235 156 L283 154 Q258 161 240 163 Q220 167 202 174 Z" fill="#a65f52" fill-opacity=".68"/>
+  </g>
+  <path d="M219 163 Q249 155 285 154" fill="none" stroke="#73816f" stroke-width=".9" opacity=".62"/>
+ </g>
+ <g id="lower-fold"><path d="M158 211 L219 163 L285 154 L216 190 Z" fill="#e9dec7" stroke="#73816f" stroke-width="1.15"/><g id="lower-ink" clip-path="url(#clip-lower)"><path d="M196 184 Q222 162 263 156 L273 157 Q234 169 211 184 Z" fill="#a65f52" opacity=".63"/></g><path d="M158 211 L219 163" fill="none" stroke="#73816f" stroke-width="1.2"/></g>
+</g>
+<g id="optional-aftertrace" fill="none" stroke="url(#trace)" stroke-linecap="round"><path d="M69 139 C18 156 -4 194 37 204 Q58 209 112 188" stroke-width="1.65" opacity=".72"/><path d="M244 182 C318 214 389 196 426 155" stroke-width="1.5" opacity=".82"/></g>
+</svg>
